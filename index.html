@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A1919" />
   <title>Centre Fellowship</title>
   <meta name="description" content="Fellowships and scholar stories from Centre College." />
   <style>
@@ -24,8 +25,12 @@
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       display: flex;
       justify-content: center;
-      padding: 0 20px 48px;
+      padding: 0 max(20px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
     }
+
+    .title, .meta { overflow-wrap: anywhere; }
 
     main { width: 100%; max-width: 520px; }
 
@@ -82,12 +87,19 @@
       transition: background 0.15s, transform 0.15s;
     }
 
-    a.link:hover, a.link:focus-visible {
+    a.link:focus-visible {
       background: var(--gold-tint);
-      transform: translateY(-2px);
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
     }
 
-    a.link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    a.link:active { background: var(--gold-tint); }
+
+    /* Hover lift only on devices with a real pointer, so taps don't leave buttons stuck "raised" */
+    @media (hover: hover) {
+      a.link:hover { background: var(--gold-tint); transform: translateY(-2px); }
+      a.primary:hover { background: #E8BF12; }
+    }
 
     a.primary {
       background: var(--gold);
@@ -97,7 +109,15 @@
       font-size: 17px;
     }
 
-    a.primary:hover, a.primary:focus-visible { background: #E8BF12; }
+    a.primary:focus-visible, a.primary:active { background: #E8BF12; }
+
+    /* Small phones */
+    @media (max-width: 380px) {
+      body { padding: 0 14px 40px; }
+      header { padding: 36px 18px 28px; }
+      h1 { font-size: 26px; }
+      a.link { padding: 14px 16px; }
+    }
 
     .title { display: block; font-weight: 600; font-size: 16px; }
     .meta { display: block; margin-top: 4px; font-size: 13px; color: var(--mist); }
